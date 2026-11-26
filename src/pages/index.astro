@@ -3,7 +3,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout>
-  <main>
+  <main id="top" tabindex="-1">
     <h1 class="font-heading text-heading">perna.ca</h1>
   </main>
+  <!-- Temporary targets. Steps 5.5 and 5.6 move these ids onto the real sections. -->
+  <div id="projects" class="fragment-target" tabindex="-1"></div>
+  <div id="about" class="fragment-target" tabindex="-1"></div>
 </BaseLayout>
+
+<style>
+  .fragment-target {
+    width: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+</style>

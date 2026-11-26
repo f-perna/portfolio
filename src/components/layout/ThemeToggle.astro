@@ -1,0 +1,81 @@
+---
+import Moon from "@lucide/astro/icons/moon";
+import Sun from "@lucide/astro/icons/sun";
+---
+
+<button
+  id="theme-switch"
+  class="theme-toggle"
+  type="button"
+  data-theme-toggle
+  role="switch"
+  aria-checked="false"
+  aria-label="Dark mode"
+>
+  <Sun class="theme-icon theme-icon-sun" aria-hidden="true" />
+  <Moon class="theme-icon theme-icon-moon" aria-hidden="true" />
+</button>
+<script is:inline>
+  (function () {
+    const button = document.getElementById("theme-switch");
+    if (!(button instanceof HTMLButtonElement)) return;
+    const explicit = document.documentElement.dataset.theme;
+    const dark =
+      explicit === "dark" ||
+      (explicit !== "light" &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches);
+    button.setAttribute("aria-checked", dark ? "true" : "false");
+  })();
+</script>
+<script>
+  import { startThemeToggle } from "../../scripts/theme-toggle";
+
+  startThemeToggle();
+</script>
+<noscript>
+  <style>
+    [data-theme-toggle] {
+      display: none !important;
+    }
+  </style>
+</noscript>
+
+<style is:global>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--shape-control);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .theme-toggle .theme-icon-sun {
+    display: none;
+  }
+
+  :root[data-theme="dark"] .theme-toggle .theme-icon-moon {
+    display: none;
+  }
+
+  :root[data-theme="dark"] .theme-toggle .theme-icon-sun {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .theme-toggle .theme-icon-moon {
+      display: none;
+    }
+
+    :root:not([data-theme]) .theme-toggle .theme-icon-sun {
+      display: block;
+    }
+  }
+</style>

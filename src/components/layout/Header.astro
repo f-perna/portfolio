@@ -1,0 +1,252 @@
+---
+import Menu from "@lucide/astro/icons/menu";
+import X from "@lucide/astro/icons/x";
+import Container from "../ui/Container.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+const links = [
+  { href: "#top", label: "home" },
+  { href: "#about", label: "about" },
+  { href: "#projects", label: "projects" },
+] as const;
+---
+
+<header class="site-header">
+  <Container>
+    <div class="site-header-bar">
+      <a class="brand" href="#top">
+        perna.ca
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul class="desktop-nav" data-desktop-nav>
+          {links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+        <ul id="mobile-navigation" class="mobile-nav">
+          {links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+        <script is:inline>
+          (function () {
+            const panel = document.getElementById("mobile-navigation");
+            if (panel) panel.hidden = true;
+          })();
+        </script>
+      </nav>
+      <div class="header-tools">
+        <span class="header-rule" aria-hidden="true"></span>
+        <ThemeToggle />
+        <button
+          class="menu-button"
+          type="button"
+          data-menu-button
+          aria-expanded="false"
+          aria-controls="mobile-navigation"
+          aria-label="Open menu"
+        >
+          <Menu class="menu-icon menu-icon-open" aria-hidden="true" />
+          <X class="menu-icon menu-icon-close" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  </Container>
+</header>
+<script>
+  import { startMobileMenu } from "../../scripts/menu";
+
+  startMobileMenu();
+</script>
+<noscript>
+  <style>
+    @media (width < 48rem) {
+      #mobile-navigation {
+        display: flex !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      [data-menu-button] {
+        display: none !important;
+      }
+    }
+  </style>
+</noscript>
+
+<style is:global>
+  .site-header {
+    border-bottom: var(--border-width) solid var(--border);
+    background: var(--background);
+  }
+
+  .site-header-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand tools"
+      "nav nav";
+    align-items: center;
+    column-gap: var(--space-16);
+    padding-block: var(--space-8);
+  }
+
+  .brand {
+    grid-area: brand;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--text);
+    font-size: var(--font-size-nav);
+    font-weight: var(--weight-body);
+    line-height: var(--leading-body);
+    text-decoration: none;
+  }
+
+  .brand:hover {
+    color: var(--accent);
+  }
+
+  .primary-nav {
+    grid-area: nav;
+    min-width: 0;
+  }
+
+  .header-tools {
+    grid-area: tools;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-16);
+  }
+
+  .header-rule {
+    display: none;
+    width: var(--border-width);
+    height: var(--space-16);
+    background: var(--border);
+  }
+
+  .desktop-nav,
+  .mobile-nav {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .desktop-nav {
+    display: none;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-24);
+  }
+
+  .desktop-nav a,
+  .mobile-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--muted);
+    font-size: var(--font-size-nav);
+    font-weight: var(--weight-label);
+    line-height: var(--leading-body);
+    text-decoration: none;
+  }
+
+  .desktop-nav a:hover,
+  .mobile-nav a:hover {
+    color: var(--accent);
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    opacity: 0;
+    transform: translateY(calc(var(--space-4) * -1));
+  }
+
+  .mobile-nav.is-open {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .mobile-nav[hidden] {
+    display: none;
+  }
+
+  .site-header .mobile-nav,
+  html.theme-ready .site-header .mobile-nav {
+    transition:
+      opacity 200ms ease,
+      transform 200ms ease;
+  }
+
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--shape-control);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .menu-button .menu-icon-close {
+    display: none;
+  }
+
+  .menu-button[aria-expanded="true"] .menu-icon-open {
+    display: none;
+  }
+
+  .menu-button[aria-expanded="true"] .menu-icon-close {
+    display: block;
+  }
+
+  @media (width < 48rem) {
+    .primary-nav:has(#mobile-navigation[hidden]) {
+      height: 0;
+      overflow: hidden;
+    }
+  }
+
+  @media (width >= 48rem) {
+    .site-header-bar {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template-areas: "brand nav tools";
+    }
+
+    .header-rule {
+      display: block;
+    }
+
+    .desktop-nav {
+      display: flex;
+    }
+
+    .menu-button,
+    .mobile-nav {
+      display: none !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header .mobile-nav,
+    html.theme-ready .site-header .mobile-nav {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>
