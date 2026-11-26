@@ -1,0 +1,165 @@
+:root {
+  --background-light: #ffffff;
+  --background-dark: #0d1117;
+  --surface-light: #f5f7fa;
+  --surface-dark: #161b22;
+  --text-light: #111827;
+  --text-dark: #f0f6fc;
+  --muted-light: #64748b;
+  --muted-dark: #9ca3af;
+  --border-light: #e2e8f0;
+  --border-dark: #30363d;
+  --accent-light: #0066ff;
+  --accent-dark: #38a5ff;
+  --status-light: #16a34a;
+  --status-dark: #3fb950;
+
+  --background: var(--background-light);
+  --surface: var(--surface-light);
+  --text: var(--text-light);
+  --muted: var(--muted-light);
+  --border: var(--border-light);
+  --accent: var(--accent-light);
+  --status: var(--status-light);
+  color-scheme: light;
+
+  --family-display: "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+  --family-body:
+    "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  --font-size-hero: 3rem;
+  --font-size-name: 1.375rem;
+  --font-size-heading: 1.5rem;
+  --font-size-title: 1.125rem;
+  --font-size-body: 0.9375rem;
+  --font-size-nav: 0.875rem;
+  --font-size-tag: 0.75rem;
+  --font-size-footer: 0.75rem;
+  --leading-hero: 1.1;
+  --leading-heading: 1.25;
+  --leading-body: 1.5;
+  --weight-hero: 700;
+  --weight-heading: 600;
+  --weight-body: 400;
+  --weight-label: 500;
+
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+
+  --content-width: 75rem;
+  --padding-inline: var(--space-24);
+  --section-block: var(--space-48);
+  --gap-project: var(--space-24);
+  --padding-card: var(--space-16);
+  --border-width: 1px;
+  --shape-card: var(--space-8);
+  --shape-control: 0.375rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --background: var(--background-dark);
+    --surface: var(--surface-dark);
+    --text: var(--text-dark);
+    --muted: var(--muted-dark);
+    --border: var(--border-dark);
+    --accent: var(--accent-dark);
+    --status: var(--status-dark);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="light"] {
+  --background: var(--background-light);
+  --surface: var(--surface-light);
+  --text: var(--text-light);
+  --muted: var(--muted-light);
+  --border: var(--border-light);
+  --accent: var(--accent-light);
+  --status: var(--status-light);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --background: var(--background-dark);
+  --surface: var(--surface-dark);
+  --text: var(--text-dark);
+  --muted: var(--muted-dark);
+  --border: var(--border-dark);
+  --accent: var(--accent-dark);
+  --status: var(--status-dark);
+  color-scheme: dark;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --font-size-hero: 4rem;
+    --font-size-name: 1.75rem;
+    --font-size-heading: 1.75rem;
+    --font-size-title: 1.25rem;
+    --font-size-body: 1rem;
+    --font-size-footer: 0.8125rem;
+    --padding-inline: var(--space-32);
+    --section-block: var(--space-64);
+  }
+}
+
+@theme {
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-status: var(--status);
+
+  --font-display: var(--family-display);
+  --font-body: var(--family-body);
+
+  --text-hero: var(--font-size-hero);
+  --text-hero--line-height: var(--leading-hero);
+  --text-name: var(--font-size-name);
+  --text-name--line-height: var(--leading-heading);
+  --text-heading: var(--font-size-heading);
+  --text-heading--line-height: var(--leading-heading);
+  --text-title: var(--font-size-title);
+  --text-title--line-height: var(--leading-heading);
+  --text-body: var(--font-size-body);
+  --text-body--line-height: var(--leading-body);
+  --text-nav: var(--font-size-nav);
+  --text-nav--line-height: var(--leading-body);
+  --text-tag: var(--font-size-tag);
+  --text-tag--line-height: var(--leading-body);
+  --text-footer: var(--font-size-footer);
+  --text-footer--line-height: var(--leading-body);
+
+  --font-weight-hero: var(--weight-hero);
+  --font-weight-heading: var(--weight-heading);
+  --font-weight-body: var(--weight-body);
+  --font-weight-label: var(--weight-label);
+
+  --spacing-1: var(--space-4);
+  --spacing-2: var(--space-8);
+  --spacing-3: var(--space-12);
+  --spacing-4: var(--space-16);
+  --spacing-6: var(--space-24);
+  --spacing-8: var(--space-32);
+  --spacing-12: var(--space-48);
+  --spacing-16: var(--space-64);
+
+  --radius-card: var(--shape-card);
+  --radius-control: var(--shape-control);
+  --container-content: var(--content-width);
+}
