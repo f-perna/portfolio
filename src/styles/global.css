@@ -5,6 +5,19 @@
 @import "@fontsource/ibm-plex-mono/latin-600.css";
 @import "./tokens.css";
 
+/* Dark utilities follow a saved theme, or the system theme when none is saved. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
 @layer base {
   html {
     background-color: var(--background);

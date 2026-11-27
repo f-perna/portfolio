@@ -6,37 +6,15 @@ import Hero from "../components/sections/Hero.astro";
 <BaseLayout>
   <main id="top" tabindex="-1">
     <Hero>
-      <h1 slot="copy" class="font-heading text-heading flag-text">
-        ciao! 
+      <h1
+        slot="copy"
+        class="w-fit bg-[linear-gradient(90deg,#009246_0%_33.333%,#ffffff_33.333%_66.666%,#ce2b37_66.666%_100%)] bg-clip-text font-heading text-heading text-transparent [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_rgb(17_24_39/45%)] [paint-order:stroke_fill]"
+      >
+        ciao!
       </h1>
       <p slot="copy">my name is Fernando Perna</p>
     </Hero>
   </main>
-  <div id="projects" class="fragment-target" tabindex="-1"></div>
-  <div id="about" class="fragment-target" tabindex="-1"></div>
+  <div id="projects" class="m-0 size-0 border-0 p-0" tabindex="-1"></div>
+  <div id="about" class="m-0 size-0 border-0 p-0" tabindex="-1"></div>
 </BaseLayout>
-
-<style>
-  .fragment-target {
-    width: 0;
-    height: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-  .flag-text {
-    width: fit-content;
-    background-image: linear-gradient(
-      90deg,
-      #009246 0 33.333%,
-      #ffffff 0 66.666%,
-      #ce2b37 0 100%
-    );
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    paint-order: stroke fill;
-    -webkit-text-stroke: 1px rgb(17 24 39 / 45%);
-  }
-</style>

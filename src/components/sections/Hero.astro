@@ -2,41 +2,15 @@
 import Container from "../ui/Container.astro";
 ---
 
-<section class="hero" aria-label="Introduction">
+<section class="py-[var(--section-block)]" aria-label="Introduction">
   <Container>
-    <div class="hero-layout">
-      <div class="hero-copy">
+    <div class="flex flex-col gap-6 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-start md:gap-8">
+      <div class="min-w-0">
         <slot name="copy" />
       </div>
-      <div class="hero-media">
+      <div class="min-w-0">
         <slot name="media" />
       </div>
     </div>
   </Container>
 </section>
-
-<style>
-  .hero {
-    padding-block: var(--section-block);
-  }
-
-  .hero-layout {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-24);
-  }
-
-  .hero-copy,
-  .hero-media {
-    min-width: 0;
-  }
-
-  @media (width >= 48rem) {
-    .hero-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: start;
-      gap: var(--space-32);
-    }
-  }
-</style>
