@@ -1,0 +1,17 @@
+{
+  "version": 1.1,
+  "atDirectives": [
+    {
+      "name": "@custom-variant",
+      "description": "Defines a Tailwind variant. @slot marks where the variant utility is inserted."
+    },
+    {
+      "name": "@slot",
+      "description": "Marks where Tailwind inserts a utility inside a custom variant."
+    },
+    {
+      "name": "@theme",
+      "description": "Defines Tailwind theme variables exposed to utilities."
+    }
+  ]
+}

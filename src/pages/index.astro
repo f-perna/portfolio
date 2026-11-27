@@ -6,13 +6,17 @@ import Hero from "../components/sections/Hero.astro";
 <BaseLayout>
   <main id="top" tabindex="-1">
     <Hero>
-      <h1
-        slot="copy"
-        class="w-fit bg-[linear-gradient(90deg,#009246_0%_33.333%,#ffffff_33.333%_66.666%,#ce2b37_66.666%_100%)] bg-clip-text font-heading text-heading text-transparent [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_rgb(17_24_39/45%)] [paint-order:stroke_fill]"
-      >
+      <h1 slot="copy" class="w-fit text-hero font-heading text-tricolor">
         ciao!
       </h1>
-      <p slot="copy">my name is Fernando Perna</p>
+      <h1 slot="copy" class="text-name font-heading">My name is Fernando Perna</h1>
+      <p slot="copy">
+        I'm a Software Developer with experience in full-cycle application development, automated testing, and scalable system design across academic, personal, and professional projects.
+      </p>
+      <p slot="copy">
+        Skilled in algorithms, data structures, and object-oriented programming, delivering secure, maintainable, and responsive applications.
+      </p>
+      <a href="#projects" slot="copy" class="text-muted hover:text-accent">my projects</a>
     </Hero>
   </main>
   <div id="projects" class="m-0 size-0 border-0 p-0" tabindex="-1"></div>
