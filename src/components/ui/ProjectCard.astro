@@ -1,5 +1,12 @@
+---
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+---
+
 <div class="flex flex-col gap-4 border border-border rounded-md p-4">
     <slot name="title" />
     <slot name="description" />
-    <slot name="link" />
+    <div class="inline-flex items-center text-accent hover:text-foreground [&>a]:pr-5 [&>a]:-mr-4 [&>a]:text-accent [&>a]:no-underline [&>a]:hover:text-foreground">
+        <slot name="link" />
+        <ArrowRight class="pointer-events-none size-4 shrink-0" aria-hidden="true" />
+    </div>
 </div>
