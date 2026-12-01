@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/sections/Hero.astro";
+import Projects from "../components/sections/Projects.astro";
+import ProjectCard from "../components/ui/ProjectCard.astro";
 ---
 
 <BaseLayout>
@@ -16,9 +18,27 @@ import Hero from "../components/sections/Hero.astro";
       <p slot="copy">
         Skilled in algorithms, data structures, and object-oriented programming, delivering secure, maintainable, and responsive applications.
       </p>
-      <a href="#projects" slot="copy" class="text-muted hover:text-accent">my projects</a>
     </Hero>
+    <Projects>
+      <ProjectCard slot="project-card">
+        <h1 slot="title">Auctor</h1>
+        <p slot="description">A scalable and low-cost solution for temporary staffing agencies to manage all their operations from event scheduling, employee time tracking, invoice and payroll generation.</p>
+        <p slot="description"></p>
+        <a href="https://www.youtube.com/watch?v=fbY5aLZjPkc" slot="link">View Project</a>
+      </ProjectCard>
+      <ProjectCard slot="project-card">
+        <h1 slot="title">Home Assistant Component</h1>
+        <p slot="description">A custom component for home assistant that adds valve timer support for the HomeKit core component.</p>
+        <p slot="description">
+          This project was later used a POC for a{" "}
+          <a
+            href="https://github.com/home-assistant/core/pull/149698#issuecomment-3143479020"
+            class="text-accent underline underline-offset-2 hover:text-foreground"
+          >pull request</a>{" "}
+          that was later merged into the Home Assistant core repository.
+        </p>
+        <a href="https://github.com/f-perna/project-2" slot="link">View Project</a>
+      </ProjectCard>
+    </Projects>
   </main>
-  <div id="projects" class="m-0 size-0 border-0 p-0" tabindex="-1"></div>
-  <div id="about" class="m-0 size-0 border-0 p-0" tabindex="-1"></div>
 </BaseLayout>

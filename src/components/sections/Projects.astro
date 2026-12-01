@@ -1,0 +1,15 @@
+---
+import Container from "../ui/Container.astro";
+import ProjectCard from "../ui/ProjectCard.astro";
+---
+
+<section  class="border-b border-border bg-background py-[var(--section-block)]" aria-label="Projects">
+    <Container>
+        <div class="flex flex-col gap-6">
+            <h2 class="font-body text-heading font-heading">Things I've Built</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <slot name="project-card" />
+            </div>
+        </div>
+    </Container>
+</section>
